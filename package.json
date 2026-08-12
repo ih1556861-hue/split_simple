@@ -1,0 +1,12 @@
+{
+  "name": "splitwise-desktop",
+  "version": "1.0.0",
+  "description": "Offline shared-expense manager built with Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

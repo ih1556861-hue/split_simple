@@ -1,0 +1,6 @@
+const $ = (selector) => document.querySelector(selector);
+const money = (value) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(Number(value || 0));
+const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char]));
+async function requireSession() { const user = await window.expenseApp.session(); if (!user) { location.href = 'index.html'; return null; } return user; }
+function setMessage(text = '', isError = true) { const target = $('#message'); if (target) { target.textContent = text; target.style.color = isError ? 'var(--danger)' : 'var(--success)'; } }
+function layout(active, user) { $('#sidebar').innerHTML = `<div class="brand">Split Simple</div><nav class="nav">${[['dashboard.html','Dashboard'],['group.html','Groups'],['addExpense.html','Add expense'],['settlements.html','Settlements'],['analytics.html','Analytics']].map(([file,label]) => `<a class="nav-link ${active === file ? 'active':''}" href="${file}">${label}</a>`).join('')}</nav><div class="side-bottom"><div class="item-detail">Signed in as ${escapeHtml(user.name)}</div><button class="btn danger" id="logoutButton">Log out</button></div>`; $('#logoutButton').onclick = async () => { await window.expenseApp.logout(); location.href = 'index.html'; }; }
