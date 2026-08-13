@@ -7,7 +7,7 @@ Split Simple is a shared-expense tracker with two editions:
 
 ## Browser edition database setup
 
-The browser edition uses Supabase for secure email/password accounts and online data syncing. Before using it for the first time, open your Supabase project’s **SQL Editor**, create a new query, paste the full contents of [`supabase/schema.sql`](supabase/schema.sql), and click **Run**. This creates the required tables and Row Level Security policies.
+The browser edition uses Supabase for secure email/password accounts and online data syncing. Before using it for the first time — and again after pulling database updates — open your Supabase project’s **SQL Editor**, create a new query, paste the full contents of [`supabase/schema.sql`](supabase/schema.sql), and click **Run**. The script is safe to rerun; it creates or upgrades the required tables, join-code function, and Row Level Security policies.
 
 The public `docs/supabase-config.js` file contains only the project URL and publishable client key. Do not add a Supabase secret or `service_role` key to a public website.
 
@@ -17,7 +17,7 @@ Push this project to a GitHub repository, then open **Settings → Pages** and c
 
 The site address will be `https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/`.
 
-> The browser edition syncs an account’s groups and expenses between devices through Supabase. Groups have named expense participants; adding other people as full app users and sharing a group with them is a future enhancement.
+> Every group has a Group ID such as `SS-ABC12345`. The creator shares it with signed-in users, who use **Groups → Join a group**. Joined users can view and record expenses, dues, payments, and settlements for that group.
 
 ## Run it
 
