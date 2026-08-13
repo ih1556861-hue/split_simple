@@ -5,13 +5,19 @@ Split Simple is a shared-expense tracker with two editions:
 - `docs/` is the public browser edition. It is deployed by GitHub Pages and stores demo data in the visitor's browser.
 - The remaining Electron source files are the offline desktop edition, which stores data in the local `data/` directory.
 
+## Browser edition database setup
+
+The browser edition uses Supabase for secure email/password accounts and online data syncing. Before using it for the first time, open your Supabase project’s **SQL Editor**, create a new query, paste the full contents of [`supabase/schema.sql`](supabase/schema.sql), and click **Run**. This creates the required tables and Row Level Security policies.
+
+The public `docs/supabase-config.js` file contains only the project URL and publishable client key. Do not add a Supabase secret or `service_role` key to a public website.
+
 ## Publish the browser edition
 
 Push this project to a GitHub repository, then open **Settings → Pages** and choose **GitHub Actions** as the source. The included workflow publishes the `docs/` folder each time changes are pushed to `main`.
 
 The site address will be `https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/`.
 
-> The browser edition uses `localStorage`, so accounts and expenses are private to each browser and do not sync between devices. A hosted database is required for shared, cross-device data.
+> The browser edition syncs an account’s groups and expenses between devices through Supabase. Groups have named expense participants; adding other people as full app users and sharing a group with them is a future enhancement.
 
 ## Run it
 
